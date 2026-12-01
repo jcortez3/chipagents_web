@@ -113,6 +113,26 @@ hub you own, so ports 4300/4242 are free and the newest code always loads.
 The tokenized proxy link is printed and opened in the default Windows browser.
 Use that link (port 4300), not the upstream port.
 
+### Alternate server
+
+Before starting, the `.bat` runs `check-server.sh` in WSL. The script checks
+the server set by `CHIPAGENTS_ENDPOINT`, or by `endpoint_url` in
+`~/.chipagents/config.toml` when that variable is unset. Any HTTP 1xx-4xx reply
+counts as up. A failed connection, a timeout after 6 s, or a 5xx reply counts as
+down. If the server is down, the `.bat` asks for an alternate server URL:
+
+- Type a URL. `chipagentssrv2.engawsus1.analog.com` is filled out to
+  `https://chipagentssrv2.engawsus1.analog.com/agent`. The `.bat` checks that
+  server too and asks again if it is also down.
+- Press Enter to reuse the last working alternate, which is saved in
+  `%LOCALAPPDATA%\ChipAgentsWeb\alternate-server.txt`. With no saved
+  alternate, Enter starts with the primary server anyway.
+- Type `P` to start with the primary server anyway.
+
+The chosen URL is passed to WSL as `CHIPAGENTS_ENDPOINT` for this run only.
+`config.toml` is not changed, so the next start checks the primary server
+again. `bash check-server.sh [url]` prints `UP <url>` or `DOWN <url>`.
+
 ## Environment variables
 
 | Variable | Default |
@@ -122,6 +142,7 @@ Use that link (port 4300), not the upstream port.
 | `PASTE_PROXY_PORT` | `4300` (first port tried) |
 | `HUB_PORT` | `4242` (start port for `chipagents web`) |
 | `CHIPAGENTS_BIN` | `~/.local/bin/chipagents` |
+| `CHIPAGENTS_ENDPOINT` | unset (`endpoint_url` from `~/.chipagents/config.toml`); set it to use another server, e.g. a temporary one while the main server is down |
 | `PASTE_NO_BROWSER` | unset (`1` disables auto-open) |
 | `PREVIEW_ROOTS` | unset (extra preview roots, `:`-separated) |
 | `CONV_DIR` | `<Desktop>/ChipAgents Conversations` (set by `start.sh`; `<cwd>/ChipAgents Conversations` if run directly) |

@@ -63,7 +63,7 @@ if [ -z "$chipagents_bin" ]; then
     cat /etc/ssl/certs/ca-certificates.crt "$NODE_EXTRA_CA_CERTS" > "$HOME/certs/ca-all.pem" && chmod 644 "$HOME/certs/ca-all.pem"
     echo "  export CURL_CA_BUNDLE=\$HOME/certs/ca-all.pem NODE_EXTRA_CA_CERTS=$NODE_EXTRA_CA_CERTS"
   fi
-  echo "  curl -LsSf https://chipagentssrv.engawsus1.analog.com/agent/install.sh | bash"
+  echo "  curl -LsSf ${CHIPAGENTS_ENDPOINT:-https://chipagentssrv.engawsus1.analog.com/agent}/install.sh | bash"
   echo "  ~/.local/bin/chipagents login"
   exit 1
 fi
@@ -72,6 +72,10 @@ export UV_USE_IO_URING=0
 bash "$APP_DIR/stop-old.sh"
 export PASTE_DIR="${PASTE_DIR:-$desktop/screens}"
 export CONV_DIR="${CONV_DIR:-$desktop/ChipAgents Conversations}"
+if [ -n "${CHIPAGENTS_ENDPOINT:-}" ]; then
+  export CHIPAGENTS_ENDPOINT="${CHIPAGENTS_ENDPOINT%/}"
+  say "server: $CHIPAGENTS_ENDPOINT (CHIPAGENTS_ENDPOINT override)"
+fi
 say "user: $(whoami), desktop: $desktop"
 cd "$desktop" || exit 1
 env HUB_PORT="${HUB_PORT:-4242}" PASTE_PROXY_PORT="${PASTE_PROXY_PORT:-4300}" node "$APP_DIR/paste-proxy.js"
