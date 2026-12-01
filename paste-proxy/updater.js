@@ -1,3 +1,4 @@
+// jcortez3
 'use strict';
 const fs = require('fs');
 const os = require('os');
@@ -62,6 +63,7 @@ function create({ bin }) {
     return !isLink || !writable(path.dirname(bin)) || !writable(path.dirname(path.dirname(path.dirname(real))));
   };
   const endpoint = () => {
+    if (process.env.CHIPAGENTS_ENDPOINT) return process.env.CHIPAGENTS_ENDPOINT.replace(/\/+$/, '');
     try {
       const m = /^\s*endpoint_url\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(CONFIG, 'utf8'));
       if (m) return m[1].replace(/\/+$/, '');
