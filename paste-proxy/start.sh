@@ -69,6 +69,7 @@ if [ -z "$chipagents_bin" ]; then
 fi
 export CHIPAGENTS_BIN="$chipagents_bin"
 export UV_USE_IO_URING=0
+export CHIPAGENTS_DISABLE_UID_CHECK="${CHIPAGENTS_DISABLE_UID_CHECK:-true}"
 bash "$APP_DIR/stop-old.sh"
 export PASTE_DIR="${PASTE_DIR:-$desktop/screens}"
 export CONV_DIR="${CONV_DIR:-$desktop/ChipAgents Conversations}"
